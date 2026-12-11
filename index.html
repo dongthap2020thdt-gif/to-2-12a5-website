@@ -704,19 +704,36 @@ const workspacePlayer = $("#workspacePlayer");
 const workspaceVideo = $("#workspaceVideo");
 const workspaceToggle = $("#workspaceToggle");
 const workspaceFullscreen = $("#workspaceFullscreen");
+workspaceVideo.addEventListener("play", () => {
+  workspaceToggle.setAttribute("aria-pressed", "true");
+  workspaceToggle.textContent = "Dừng video";
+  $("#workspacePlaceholder").hidden = true;
+  $("#workspaceStatus").textContent = "Video đang phát không tiếng.";
+});
+workspaceVideo.addEventListener("pause", () => {
+  if (workspaceVideo.hidden) return;
+  workspaceToggle.setAttribute("aria-pressed", "false");
+  workspaceToggle.textContent = "Phát video";
+  $("#workspaceStatus").textContent = workspaceVideo.controls
+    ? "Video đã dừng. Dùng nút phát trong khung video hoặc nút bên trên."
+    : "Video đã dừng.";
+});
 workspaceToggle.onclick = async () => {
   if (workspaceVideo.paused) {
     workspaceVideo.hidden = false;
     try {
       await workspaceVideo.play();
+      workspaceVideo.controls = false;
       workspaceToggle.setAttribute("aria-pressed", "true");
       workspaceToggle.textContent = "Dừng video";
       $("#workspacePlaceholder").hidden = true;
       $("#workspaceStatus").textContent = "Video đang phát không tiếng.";
     } catch (error) {
-      workspaceVideo.hidden = true;
+      workspaceVideo.controls = true;
+      $("#workspacePlaceholder").hidden = true;
       console.error(error);
-      $("#workspaceStatus").textContent = "Không phát được video. Hãy kiểm tra workspace-background.mp4.";
+      const detail = error && error.name ? error.name : String(error);
+      $("#workspaceStatus").textContent = `Không phát được (${detail}). Thử nút phát trong khung video.`;
     }
   } else {
     workspaceVideo.pause();
@@ -728,7 +745,17 @@ workspaceToggle.onclick = async () => {
   }
 };
 workspaceVideo.addEventListener("error", () => {
-  $("#workspaceStatus").textContent = "Không tải được workspace-background.mp4. Hãy để tệp này cùng thư mục với trang web.";
+  const code = workspaceVideo.error ? workspaceVideo.error.code : 0;
+  const reason = {
+    1: "quá trình tải bị hủy",
+    2: "lỗi mạng khi tải video",
+    3: "trình duyệt không giải mã được video",
+    4: "định dạng video không được hỗ trợ"
+  }[code] || "lỗi không xác định";
+  workspaceVideo.controls = true;
+  workspaceVideo.hidden = false;
+  $("#workspacePlaceholder").hidden = true;
+  $("#workspaceStatus").textContent = `Video bị lỗi ${code}: ${reason}.`;
 });
 workspaceFullscreen.onclick = async () => {
   try {
