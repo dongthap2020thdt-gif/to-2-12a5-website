@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổ 2 – 12A5 – THPT Tân Hồng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffcf2e;--navy:#071a4a;--ink:#fff;--glass:rgba(255,255,255,.13);--bd:rgba(255,255,255,.28);--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.6;overflow-x:hidden;
+ background:linear-gradient(135deg,#061a4d 0%,#1347c9 38%,#1b86d9 68%,#17c3c0 100%);background-size:320% 320%;background-attachment:fixed;animation:bg 16s ease-in-out infinite alternate}
+@keyframes bg{to{background-position:100% 100%}}
+.blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blobs i{position:absolute;border-radius:50%;filter:blur(34px);opacity:.75;animation:fl 14s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:300px;height:300px;background:#f6b64d;left:-90px;top:12%}
+.blobs i:nth-child(2){width:170px;height:170px;background:#ff6f91;right:8%;top:8%;animation-duration:11s}
+.blobs i:nth-child(3){width:340px;height:340px;background:#5fd6c4;right:-100px;bottom:6%;animation-duration:17s}
+.blobs i:nth-child(4){width:200px;height:200px;background:#8b6cff;left:30%;bottom:-70px;animation-duration:13s}
+@keyframes fl{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-50px) scale(1.12)}100%{transform:translate(-30px,40px) scale(.94)}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+/* nav */
+.bar{position:sticky;top:0;z-index:20;padding:14px 0;backdrop-filter:blur(12px);background:rgba(6,26,77,.38)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:900;font-size:1.3rem;letter-spacing:.2px;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:9px 18px;border-radius:99px;white-space:nowrap;transition:background .3s,color .3s,transform .3s}
+nav a:hover{background:var(--glass);transform:translateY(-2px)}
+nav a.on{background:var(--gold);color:#3a2900;box-shadow:0 6px 20px rgba(255,207,46,.45)}
+/* hero */
+.hero{min-height:calc(100vh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 0 70px}
+.hello{color:var(--gold);font-weight:800;font-size:1.15rem;animation:up .8s .1s both}
+.hero h1{margin:.1em 0 0;font-size:clamp(2.6rem,9vw,6.2rem);font-weight:900;line-height:1.05;text-shadow:0 6px 0 rgba(6,26,77,.35),0 14px 40px rgba(0,0,0,.3)}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(8deg);animation:pop .7s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.school{font-size:clamp(1.1rem,3vw,1.7rem);font-weight:800;margin:.4em 0;animation:up .8s .9s both;
+ background:linear-gradient(90deg,#fff,var(--gold),#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .8s .9s both,shine 4s 1.7s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.quote{font-style:italic;font-weight:600;font-size:clamp(1.05rem,2.6vw,1.6rem);max-width:760px;margin:.8em 0 .4em;animation:up .8s 1.1s both}
+.intro{max-width:620px;opacity:.92;animation:up .8s 1.25s both}
+.btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:26px;animation:up .8s 1.4s both}
+.btn{font:inherit;font-weight:800;border:2px solid var(--bd);color:#fff;background:var(--glass);padding:15px 28px;border-radius:99px;cursor:pointer;text-decoration:none;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.btn.main{background:var(--gold);color:#3a2900;border-color:var(--gold)}
+.btn:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:rgba(255,255,255,.45);transform:skewX(-22deg);transition:left .6s}
+.btn:hover::after{left:130%}
+.scroll{margin-top:34px;width:26px;height:42px;border:2px solid var(--bd);border-radius:14px;position:relative;animation:up .8s 1.7s both}
+.scroll::after{content:"";position:absolute;left:10px;top:8px;width:4px;height:8px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(16px);opacity:0}}
+/* sections */
+.sec{padding:70px 0}
+.sec h2{font-size:clamp(1.9rem,5vw,3rem);font-weight:900;margin:0 0 6px;text-shadow:0 4px 0 rgba(6,26,77,.3)}
+.sec .sub{opacity:.9;margin:0 0 28px;max-width:640px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.glass{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(14px);padding:22px;margin-bottom:20px;box-shadow:0 20px 50px rgba(3,12,50,.25)}
+.profile-disclosure{interpolate-size:allow-keywords}
+.profile-disclosure summary{cursor:pointer;font-size:1.1rem;font-weight:800}
+.profile-disclosure[open] summary{margin-bottom:12px}
+.profile-disclosure::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}
+.profile-disclosure[open]::details-content{height:auto}
+.workspace-player{padding:14px}
+.workspace-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.workspace-toolbar .actions{margin:0}
+.workspace-stage{position:relative;width:100%;aspect-ratio:16/9;min-height:260px;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 120%,#1b86d9 0%,#07557d 42%,#041b36 100%)}
+.workspace-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.workspace-stage video[hidden]{display:none}
+.workspace-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#fff;font-weight:800;background:radial-gradient(circle at 20% 75%,rgba(95,214,196,.25),transparent 25%),radial-gradient(circle at 80% 25%,rgba(27,134,217,.3),transparent 30%)}
+.workspace-placeholder[hidden]{display:none}
+.workspace-status{margin:0;font-size:.82rem;opacity:.88}
+.workspace-player:fullscreen{width:100%;height:100vh;display:flex;flex-direction:column;margin:0;padding:16px;border:0;border-radius:0;background:#061a2c}
+.workspace-player:fullscreen .workspace-stage{flex:1;aspect-ratio:auto;min-height:0}
+/* members */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;perspective:900px}
+.mem{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;backdrop-filter:blur(14px);transition:transform .15s ease-out,box-shadow .3s;transform-style:preserve-3d;box-shadow:0 20px 50px rgba(3,12,50,.25)}
+.mem:hover{transform:translateY(-8px) rotateY(3deg) scale(1.025);box-shadow:0 30px 60px rgba(3,12,50,.5)}
+.mem:active{transform:scale(.96)!important;box-shadow:0 0 0 5px rgba(255,207,46,.55),0 25px 55px rgba(3,12,50,.55)}
+.ph{aspect-ratio:1;position:relative;overflow:hidden;background:linear-gradient(135deg,#ffcf2e,#ff6f91);display:grid;place-items:center;font-size:4.5rem;font-weight:900;color:#fff}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mem:hover .ph img{transform:scale(1.1)}
+.mem .t{padding:16px 18px 20px}.mem b{font-size:1.2rem;display:block}
+.role{display:inline-block;background:var(--gold);color:#3a2900;border-radius:99px;padding:1px 12px;font-size:.78rem;font-weight:800;margin:6px 0}
+.mem span.l{display:block;font-size:.9rem;opacity:.92}
+/* calendar */
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.ch h3{margin:0;font-size:1.5rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .d{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;min-height:84px;padding:6px 8px;font-size:.85rem;animation:pp .45s both;transition:transform .2s,background .2s}
+.cal .d:hover{transform:scale(1.05);background:rgba(255,255,255,.22)}
+@keyframes pp{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.cal .dow{min-height:0;text-align:center;font-weight:800;background:rgba(6,26,77,.5);padding:8px 0}
+.cal .off{background:none;border:0}
+.cal .today{background:var(--gold);color:#3a2900;border-color:var(--gold);animation:pp .45s both,pulse 2s 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,207,46,.25)}}
+.ev{display:block;font-size:.72rem;line-height:1.25;margin-top:3px;padding:2px 6px;border-radius:6px;background:#fff;color:#0a2f73;font-weight:700}
+.evl p{margin:.4em 0;padding:10px 14px;background:rgba(255,255,255,.12);border-radius:12px}
+.tw{overflow-x:auto}table{border-collapse:separate;border-spacing:0 6px;width:100%}
+th{text-align:left;padding:6px 14px;opacity:.85}td{padding:12px 14px;background:rgba(255,255,255,.12)}td:first-child{border-radius:12px 0 0 12px;font-weight:800}td:last-child{border-radius:0 12px 12px 0}
+/* board */
+.note{background:rgba(255,207,46,.2);border:1px solid var(--gold);border-radius:12px;padding:8px 14px;font-size:.88rem;margin-bottom:14px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+label{font-size:.85rem;font-weight:700;display:block;margin-bottom:3px}
+input,select,textarea{font:inherit;width:100%;padding:11px 14px;border:2px solid transparent;border-radius:14px;background:#fff;color:#0b1f4d;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,207,46,.35)}
+input[type="file"]{padding:8px;background:#fff;color:#0b1f4d;cursor:pointer}
+input[type="file"]::file-selector-button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:9px 16px;margin-right:12px;color:#3a2900;background:var(--gold);cursor:pointer;transition:transform .2s,filter .2s}
+input[type="file"]::file-selector-button:hover{transform:translateY(-1px);filter:brightness(.96)}
+.item{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;background:#fff;color:#0b1f4d;border-radius:18px;padding:16px 18px;margin-top:12px;animation:slide .5s both;transition:transform .25s,box-shadow .25s}
+.item:hover{transform:translateX(6px);box-shadow:-6px 8px 0 var(--gold)}
+@keyframes slide{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+.item a{color:#1347c9;font-weight:800;word-break:break-all}.meta{font-size:.8rem;color:#5c6b8c}
+.tag{background:var(--gold);color:#3a2900;border-radius:99px;padding:1px 10px;font-size:.75rem;font-weight:800;margin-right:8px}
+.del{font:inherit;font-weight:700;border:2px solid #d92c4a;color:#d92c4a;background:transparent;border-radius:99px;padding:3px 14px;cursor:pointer;transition:.2s}
+.del:hover{background:#d92c4a;color:#fff}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.smallbtn{font:inherit;font-weight:700;border:1px solid #1347c9;color:#1347c9;background:#fff;border-radius:99px;padding:4px 12px;cursor:pointer}
+.smallbtn:hover{background:#e8efff}
+.editform{margin-top:16px}
+.eventform,.rosterform{margin-top:16px}
+.item input{max-width:100%}
+.item-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:.84rem;opacity:.88}
+.sample{border-style:dashed}
+.music-widget{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;max-width:calc(100vw - 36px)}
+.music-widget .smallbtn{box-shadow:0 6px 20px rgba(3,12,50,.3);white-space:nowrap}
+.music-widget .hint{padding:5px 9px;border-radius:10px;background:rgba(6,26,77,.78)}
+.music-choice{display:flex;align-items:center;gap:6px;margin:0;padding:5px 8px;border-radius:10px;background:rgba(6,26,77,.78);font-size:.8rem;white-space:nowrap}
+.music-choice select{width:auto;max-width:180px;padding:5px 9px;border:0;border-radius:8px;font-size:.8rem}
+.volume-control{display:flex;align-items:center;gap:7px;padding:5px 9px;border-radius:10px;background:rgba(6,26,77,.78);font-size:.8rem;white-space:nowrap}
+.volume-control input[type="range"]{width:88px;padding:0;border:0;border-radius:0;background:transparent;accent-color:var(--gold);cursor:pointer}
+.volume-control output{min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
+.btn:focus-visible,.del:focus-visible,nav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+footer{text-align:center;padding:30px 0 40px;opacity:.85;position:relative;z-index:1}
+@media(max-width:640px){form{grid-template-columns:1fr}.logo{font-size:1rem}.cal .d{min-height:54px;padding:4px;font-size:.72rem}.cal .ev{display:none}.cal .has{outline:2px solid var(--gold)}.volume-control input[type="range"]{width:68px}.music-choice select{max-width:140px}.workspace-toolbar{align-items:flex-start;flex-direction:column}.workspace-stage{min-height:220px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.hero h1 span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="bar"><div class="wrap">
+  <div class="logo" id="logo"></div>
+  <nav id="nav"><a href="#home" class="on">Trang chủ</a><a href="#workspace">Workspace</a><a href="#thanhvien">Thành viên</a><a href="#lich">Lịch tổ</a><a href="#bang">Bảng thông tin</a></nav>
+</div></div>
+<div class="music-widget">
+  <button class="smallbtn" id="musicToggle" type="button">Bật nhạc</button>
+  <label class="music-choice"><span>Bài nhạc</span><select id="musicTrack" aria-label="Chọn bài nhạc"><option value="background-music.mp3">Relaxing Lofi Fish</option><option value="music-you-have-no-enemies.mp3">You have no enemies</option></select></label>
+  <label class="volume-control"><span>Âm lượng</span><input id="musicVolume" type="range" min="0" max="100" value="50" step="1" aria-label="Âm lượng nhạc"><output id="musicVolumeValue" for="musicVolume">50%</output></label>
+  <span class="hint" id="musicStatus" aria-live="polite"></span>
+</div>
+<audio id="backgroundAudio" src="background-music.mp3" loop preload="auto"></audio>
+
+<main>
+<section id="home" class="wrap hero">
+  <div class="hello">Xin chào, tụi mình là</div>
+  <h1 id="title" aria-label=""></h1>
+  <div class="school">Trường THPT Tân Hồng</div>
+  <div class="quote" id="quote"></div>
+  <p class="intro" id="intro"></p>
+  <div class="btns"><a class="btn main" href="#thanhvien">Gặp các thành viên</a><a class="btn" href="#lich">Xem lịch tổ</a><a class="btn" href="#bang">Bảng tài liệu</a></div>
+  <div class="scroll" aria-hidden="true"></div>
+</section>
+
+<section id="thanhvien" class="wrap sec">
+  <h2 class="rv">Thành viên</h2>
+  <details class="glass rv profile-disclosure" id="memberDetails">
+    <summary>Tạo hồ sơ của bạn</summary>
+    <p class="hint">Mỗi trình duyệt tự nhận diện hồ sơ đã tạo ở đó. Nếu xóa dữ liệu trình duyệt hoặc đổi máy, bạn sẽ không còn quyền sửa hồ sơ cũ.</p>
+    <form id="memberForm" class="editform">
+      <div><label for="mName">Tên</label><input id="mName" required maxlength="60"></div>
+      <div><label for="mRole">Vai trò</label><input id="mRole" maxlength="40" placeholder="Thành viên"></div>
+      <div><label for="mBirthday">Sinh nhật</label><input id="mBirthday" maxlength="30" placeholder="ngày/tháng/năm"></div>
+      <div><label for="mHobbies">Sở thích</label><input id="mHobbies" maxlength="100"></div>
+      <div class="full"><label for="mPhoto">Ảnh của bạn (JPG, PNG hoặc WEBP; tối đa 5 MB)</label><input id="mPhoto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photoHint"></div>
+      <p class="full hint" id="photoHint">Khi tạo hồ sơ mới, cần chọn ảnh. Khi sửa hồ sơ, có thể chọn ảnh mới để thay ảnh cũ.</p>
+      <div class="full"><label for="mNote">Thông tin thêm</label><textarea id="mNote" rows="2" maxlength="300"></textarea></div>
+      <div class="full actions"><button class="btn main" id="memberSubmit" type="submit">Tạo hồ sơ của tôi</button><button class="smallbtn" id="memberCancel" type="button" hidden>Hủy sửa</button></div>
+    </form>
+  </details>
+  <p class="sub rv">Giới thiệu thành viên:</p>
+  <div class="grid" id="members"></div>
+</section>
+
+<section id="lich" class="wrap sec">
+  <h2 class="rv">Lịch tổ</h2><p class="sub rv">Sinh hoạt, hạn nộp bài và lịch trực nhật.</p>
+  <div class="glass rv">
+    <div class="ch"><button class="btn" id="prev" aria-label="Tháng trước">‹</button><h3 id="thang"></h3><button class="btn" id="next" aria-label="Tháng sau">›</button></div>
+    <div class="cal" id="cal"></div>
+    <form id="eventForm" class="eventform">
+      <div><label for="eventDate">Ngày sự kiện</label><input id="eventDate" type="date" required></div>
+      <div><label for="eventTitle">Tên sự kiện</label><input id="eventTitle" required maxlength="120"></div>
+      <div class="full actions"><button class="btn main" id="eventSubmit" type="submit">Thêm sự kiện</button><button class="smallbtn" id="eventCancel" type="button" hidden>Hủy sửa</button></div>
+    </form>
+  </div>
+  <div class="glass rv"><h3 style="margin-top:0">Sự kiện trong tháng</h3><div class="evl" id="evlist"></div></div>
+  <div class="glass rv"><h3 style="margin-top:0">Lịch trực nhật tuần</h3><div class="tw"><table id="truc"></table></div>
+    <form id="rosterForm" class="rosterform">
+      <div><label for="rosterDay">Ngày trực</label><input id="rosterDay" required maxlength="30" placeholder="Ví dụ: Thứ 2"></div>
+      <div><label for="rosterPeople">Người trực</label><input id="rosterPeople" required maxlength="160"></div>
+      <div class="full"><button class="btn main" type="submit">Thêm ngày trực</button></div>
+    </form>
+  </div>
+</section>
+
+<section id="bang" class="wrap sec">
+  <h2 class="rv">Bảng thông tin</h2><p class="sub rv">Đăng liên kết hoặc tải tài liệu lên. Bạn có thể sửa/xóa bài của mình; sửa/xóa bài người khác cần mã quản lý.</p>
+  <div class="glass rv">
+    <div class="note" id="modeNote" hidden></div>
+    <form id="form">
+      <div><label for="fName">Tên của bạn</label><input id="fName" required maxlength="40"></div>
+      <div><label for="fType">Loại</label><select id="fType"><option>Bài tập</option><option>Tài liệu</option><option>Đề ôn</option><option>Khác</option></select></div>
+      <div class="full"><label for="fTitle">Tiêu đề</label><input id="fTitle" required maxlength="100" placeholder="VD: Đề ôn thi giữa kỳ Toán"></div>
+      <div class="full"><label for="fLink">Đường link (không bắt buộc nếu tải tệp)</label><input id="fLink" type="url" placeholder="https://"></div>
+      <div class="full"><label for="fFile">Hoặc chọn tệp (tối đa 10 MB; tài liệu và ảnh phổ biến)</label><input id="fFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.jpg,.jpeg,.png"></div>
+      <div class="full"><label for="fNote">Ghi chú (không bắt buộc)</label><textarea id="fNote" rows="2" maxlength="300"></textarea></div>
+      <div class="full actions"><button class="btn main" id="postSubmit" type="submit">Đăng lên bảng</button><button class="smallbtn" id="postCancel" type="button" hidden>Hủy sửa</button></div>
+    </form>
+  </div>
+  <div id="posts"></div>
+</section>
+
+<section id="workspace" class="wrap sec">
+  <h2 class="rv">Workspace</h2>
+  <p class="sub rv">Mở bể cá làm nền khi học. Video phát không tiếng và lặp lại; có thể mở toàn màn hình.</p>
+  <div class="glass rv workspace-player" id="workspacePlayer">
+    <div class="workspace-toolbar">
+      <p class="workspace-status" id="workspaceStatus" aria-live="polite">Bấm “Phát video” để bắt đầu.</p>
+      <div class="actions">
+        <button class="smallbtn" id="workspaceToggle" type="button" aria-pressed="false">Phát video</button>
+        <button class="smallbtn" id="workspaceFullscreen" type="button" aria-pressed="false">Toàn màn hình</button>
+      </div>
+    </div>
+    <div class="workspace-stage" id="workspaceStage">
+      <div class="workspace-placeholder" id="workspacePlaceholder">Bể cá nền học tập</div>
+      <video id="workspaceVideo" aria-label="Video bể cá làm nền Workspace" src="workspace-background.mp4" loop muted playsinline preload="none" hidden></video>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Trang nội bộ của tổ · THPT Tân Hồng</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* =====================================================
+   PHẦN CẦN CHỈNH – chỉ sửa trong khối này
+   ===================================================== */
+const CONFIG = {
+  TEN_TO: "TỔ 2 – 12A5",
+  KHAU_HIEU: "Nổi loạn bá khí Tổ 2",
+  GIOI_THIEU: "Chào mừng bạn ghé thăm! Làm quen với từng thành viên, xem lịch sinh hoạt và lấy tài liệu học tập của tổ ở đây.",
+  SUPABASE_URL: "https://tzotihujvbespugonnlu.supabase.co",              // dán Project URL trong Supabase
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR6b3RpaHVqdmJlc3B1Z29ubmx1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjIxMDIsImV4cCI6MjExMjQ5ODEwMn0.OIsLgLHa5mjEhg9-DOgo4qAz2lJLaMtncfVALIbPU5E"          // dán anon/publishable key; không dùng service_role key
+};
+const SAMPLE_MEMBER = {
+  id: "sample", ten: "Hồ sơ mẫu", vaiTro: "Ví dụ",
+  sinh: "ngày/tháng/năm", soThich: "Sở thích của bạn",
+  ghiChu: "Nhấn “Tạo hồ sơ của bạn” để điền thông tin và tạo hồ sơ của riêng bạn."
+};
+const EVENTS = [ // dữ liệu xem thử khi chưa kết nối Supabase
+  { ngay: "2026-12-15", ten: "Nộp bài tập Toán" },
+  { ngay: "2026-12-20", ten: "Sinh hoạt tổ 15h" },
+  { ngay: "2026-12-28", ten: "Kiểm tra học kỳ 1" }
+];
+const TRUC = [["Thứ 2","Nguyễn Văn A, Lê Văn C"],["Thứ 3","Trần Thị B"],["Thứ 4","Nguyễn Văn A"],["Thứ 5","Lê Văn C"],["Thứ 6","Trần Thị B"],["Thứ 7","Cả tổ (tổng vệ sinh)"]];
+/* ===================================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const SAMPLE_EVENTS = EVENTS.map((e, i) => ({ id: `sample-${i}`, event_date: e.ngay, title: e.ten }));
+const SAMPLE_ROSTER = TRUC.map((r, i) => ({ id: `sample-${i}`, day: r[0], students: r[1] }));
+const EMPTY_STATE = { profiles: [], events: [], roster: [], posts: [] };
+let state = { ...EMPTY_STATE };
+let db = null, userId = "", editingProfileId = "", editingEventId = "", editingPost = null;
+let cur = new Date(); cur.setDate(1);
+
+$("#title").setAttribute("aria-label", CONFIG.TEN_TO);
+$("#title").innerHTML = [...CONFIG.TEN_TO].map((c, i) => c === " " ? " " : `<span style="animation-delay:${.25 + i * .06}s" aria-hidden="true">${esc(c)}</span>`).join("");
+$("#logo").textContent = CONFIG.TEN_TO;
+$("#quote").textContent = CONFIG.KHAU_HIEU;
+$("#intro").textContent = CONFIG.GIOI_THIEU;
+document.title = CONFIG.TEN_TO + " – THPT Tân Hồng";
+
+function showMessage(message, isError) {
+  const box = $("#modeNote");
+  box.hidden = false;
+  box.textContent = message;
+  box.style.borderColor = isError ? "#ff8b9b" : "";
+}
+function reportError(error) {
+  console.error(error);
+  showMessage(`Có lỗi: ${error.message || error}. Kiểm tra cấu hình Supabase và kết nối mạng.`, true);
+}
+function checkResult(result) {
+  if (result.error) throw result.error;
+  return result.data;
+}
+function currentEvents() { return db ? state.events : SAMPLE_EVENTS; }
+function currentRoster() { return db ? state.roster : SAMPLE_ROSTER; }
+
+function renderMembers() {
+  const cards = [
+    SAMPLE_MEMBER,
+    ...state.profiles.map(profile => ({
+      id: profile.id,
+      ten: profile.name,
+      vaiTro: profile.role,
+      sinh: profile.birthday,
+      soThich: profile.interests,
+      ghiChu: profile.note,
+      photo_path: profile.photo_path
+    }))
+  ];
+  $("#members").innerHTML = cards.map(m => {
+    const sample = m.id === "sample";
+    const own = !sample && m.id === userId;
+    const photo = m.photo_path ? `<img src="${esc(publicFileUrl(m.photo_path))}" alt="Ảnh của ${esc(m.ten)}" loading="lazy" onerror="this.remove()">` : "";
+    return `<article class="mem${sample ? " sample" : ""}">
+      <div class="ph">${esc((m.ten || "T").trim().charAt(0))}${photo}</div>
+      <div class="t"><b>${esc(m.ten)}</b><span class="role">${esc(m.vaiTro || "Thành viên")}</span>
+      ${m.sinh ? `<span class="l">Sinh nhật: ${esc(m.sinh)}</span>` : ""}
+      ${m.soThich ? `<span class="l">Sở thích: ${esc(m.soThich)}</span>` : ""}
+      ${m.ghiChu ? `<span class="l">${esc(m.ghiChu)}</span>` : ""}
+      ${sample ? `<div class="meta">Hồ sơ minh họa — không phải thành viên thật.</div>` : ""}
+      <div class="actions">${sample ? "" : `<button class="smallbtn" data-edit-profile="${esc(m.id)}">${own ? "Sửa hồ sơ của tôi" : "Sửa hồ sơ"}</button>`}</div></div></article>`;
+  }).join("");
+}
+
+function renderCalendar() {
+  const y = cur.getFullYear(), m = cur.getMonth(), events = currentEvents();
+  $("#thang").textContent = `Tháng ${m + 1}/${y}`;
+  const first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate(), today = new Date();
+  let html = ["T2","T3","T4","T5","T6","T7","CN"].map(d => `<div class="d dow">${d}</div>`).join("") + `<div class="d off"></div>`.repeat(first);
+  for (let day = 1; day <= days; day++) {
+    const key = `${y}-${pad(m + 1)}-${pad(day)}`;
+    const dayEvents = events.filter(event => event.event_date === key);
+    const isToday = today.getFullYear() === y && today.getMonth() === m && today.getDate() === day;
+    html += `<div class="d${isToday ? " today" : ""}${dayEvents.length ? " has" : ""}" style="animation-delay:${(first + day) * 12}ms"><b>${day}</b>${dayEvents.map(event => `<span class="ev">${esc(event.title)}</span>`).join("")}</div>`;
+  }
+  $("#cal").innerHTML = html;
+  const monthEvents = events.filter(event => event.event_date.startsWith(`${y}-${pad(m + 1)}`)).sort((a, b) => a.event_date.localeCompare(b.event_date));
+  $("#evlist").innerHTML = monthEvents.length ? monthEvents.map(event => `
+    <div class="item"><div><b>${event.event_date.split("-").reverse().join("/")}</b> – ${esc(event.title)}</div>
+    ${db ? `<div class="item-actions"><button class="smallbtn" data-edit-event="${esc(event.id)}">Sửa</button><button class="del" data-delete-event="${esc(event.id)}">Xóa</button></div>` : ""}</div>`).join("") : "<p>Tháng này chưa có sự kiện.</p>";
+}
+
+function renderRoster() {
+  const rows = currentRoster();
+  $("#truc").innerHTML = `<tr><th>Ngày</th><th>Người trực</th>${db ? "<th>Thao tác</th>" : ""}</tr>` + rows.map(row => `
+    <tr data-roster-id="${esc(row.id)}"><td>${esc(row.day)}</td><td>${db ? `<input class="roster-students" value="${esc(row.students)}" aria-label="Người trực ${esc(row.day)}">` : esc(row.students)}</td>
+    ${db ? `<td><button class="smallbtn roster-save">Lưu</button> <button class="del roster-delete">Xóa</button></td>` : ""}</tr>`).join("");
+}
+
+function publicFileUrl(path) {
+  return db.storage.from("board-files").getPublicUrl(path).data.publicUrl;
+}
+function renderPosts() {
+  $("#posts").innerHTML = state.posts.length ? state.posts.map(post => {
+    const url = post.file_path ? publicFileUrl(post.file_path) : post.link;
+    const label = post.file_path ? "Tải tệp" : "Mở liên kết";
+    return `<div class="item"><div><span class="tag">${esc(post.category)}</span><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(post.title)}</a>
+      ${post.note ? `<div>${esc(post.note)}</div>` : ""}<div class="meta">${esc(post.author_name)} · ${new Date(post.created_at).toLocaleString("vi-VN")} · ${label}</div></div>
+      <div class="item-actions"><button class="smallbtn" data-edit-post="${esc(post.id)}">Sửa</button><button class="del" data-delete-post="${esc(post.id)}">Xóa</button></div></div>`;
+  }).join("") : `<div class="glass">Chưa có bài nào. Hãy là người đăng đầu tiên!</div>`;
+}
+
+function renderAll() {
+  renderMembers();
+  renderCalendar();
+  renderRoster();
+  renderPosts();
+}
+
+async function loadData() {
+  const results = await Promise.all([
+    db.from("member_profiles").select("*").order("name"),
+    db.from("calendar_events").select("*").order("event_date"),
+    db.from("duty_roster").select("*").order("sort_order"),
+    db.from("board_posts").select("*").order("created_at", { ascending: false })
+  ]);
+  state = {
+    profiles: checkResult(results[0]),
+    events: checkResult(results[1]),
+    roster: checkResult(results[2]),
+    posts: checkResult(results[3])
+  };
+  const ownProfile = state.profiles.find(profile => profile.id === userId);
+  if (ownProfile && !editingProfileId) {
+    editingProfileId = userId;
+    fillMemberForm(ownProfile);
+    $("#memberSubmit").textContent = "Lưu hồ sơ";
+  }
+  renderAll();
+}
+
+function subscribeToChanges() {
+  db.channel("class-site-changes")
+    .on("postgres_changes", { event: "*", schema: "public", table: "member_profiles" }, () => loadData().catch(reportError))
+    .on("postgres_changes", { event: "*", schema: "public", table: "calendar_events" }, () => loadData().catch(reportError))
+    .on("postgres_changes", { event: "*", schema: "public", table: "duty_roster" }, () => loadData().catch(reportError))
+    .on("postgres_changes", { event: "*", schema: "public", table: "board_posts" }, () => loadData().catch(reportError))
+    .subscribe(status => {
+      if (status === "CHANNEL_ERROR") showMessage("Không nhận được cập nhật trực tiếp. Tải lại trang để đồng bộ lại.", true);
+    });
+}
+
+async function requireEditorCode() {
+  const code = prompt("Nhập mã quản lý để sửa hoặc xóa nội dung của người khác:");
+  if (code === null) return false;
+  const allowed = checkResult(await db.rpc("verify_editor_code", { p_code: code }));
+  if (!allowed) {
+    alert("Mã quản lý không đúng hoặc đang bị tạm khóa.");
+    return false;
+  }
+  return true;
+}
+
+function resetMemberForm() {
+  editingProfileId = "";
+  $("#memberForm").reset();
+  $("#memberSubmit").textContent = "Tạo hồ sơ của tôi";
+  $("#memberCancel").hidden = true;
+}
+function fillMemberForm(profile) {
+  $("#mName").value = profile.name;
+  $("#mRole").value = profile.role || "";
+  $("#mBirthday").value = profile.birthday || "";
+  $("#mHobbies").value = profile.interests || "";
+  $("#mNote").value = profile.note || "";
+}
+function resetEventForm() {
+  editingEventId = "";
+  $("#eventForm").reset();
+  $("#eventSubmit").textContent = "Thêm sự kiện";
+  $("#eventCancel").hidden = true;
+}
+function resetPostForm() {
+  editingPost = null;
+  $("#form").reset();
+  $("#postSubmit").textContent = "Đăng lên bảng";
+  $("#postCancel").hidden = true;
+}
+
+$("#prev").onclick = () => { cur.setMonth(cur.getMonth() - 1); renderCalendar(); };
+$("#next").onclick = () => { cur.setMonth(cur.getMonth() + 1); renderCalendar(); };
+renderAll();
+window.setInterval(renderCalendar, 60000);
+
+async function uploadMemberPhoto(file) {
+  const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+  if (!allowedTypes.has(file.type)) throw new Error("Ảnh phải là JPG, PNG hoặc WEBP.");
+  if (file.size > 5 * 1024 * 1024) throw new Error("Ảnh vượt quá giới hạn 5 MB.");
+  const extension = file.name.split(".").pop().toLowerCase();
+  const path = `${userId}/profile-${crypto.randomUUID()}.${extension}`;
+  checkResult(await db.storage.from("board-files").upload(path, file, { upsert: false, contentType: file.type }));
+  return path;
+}
+
+$("#memberForm").onsubmit = async event => {
+  event.preventDefault();
+  if (!db) return showMessage("Hãy cấu hình Supabase trước khi tạo hồ sơ.", true);
+  const photoFile = $("#mPhoto").files[0];
+  const previousProfile = state.profiles.find(profile => profile.id === editingProfileId);
+  if (!editingProfileId && !photoFile) return alert("Khi tạo hồ sơ, bạn cần chọn ảnh của mình.");
+  const profile = {
+    name: $("#mName").value.trim(),
+    role: $("#mRole").value.trim(),
+    birthday: $("#mBirthday").value.trim(),
+    interests: $("#mHobbies").value.trim(),
+    note: $("#mNote").value.trim(),
+    photo_path: previousProfile ? previousProfile.photo_path : null
+  };
+  try {
+    if (photoFile) profile.photo_path = await uploadMemberPhoto(photoFile);
+    if (editingProfileId) checkResult(await db.from("member_profiles").update(profile).eq("id", editingProfileId));
+    else checkResult(await db.from("member_profiles").insert({ id: userId, ...profile }));
+    if (photoFile && previousProfile && previousProfile.photo_path) {
+      checkResult(await db.storage.from("board-files").remove([previousProfile.photo_path]));
+    }
+    resetMemberForm();
+    await loadData();
+  } catch (error) { reportError(error); }
+};
+$("#memberCancel").onclick = resetMemberForm;
+$("#members").onclick = async event => {
+  const button = event.target.closest("[data-edit-profile]");
+  if (!button) return;
+  const profile = state.profiles.find(item => item.id === button.dataset.editProfile);
+  if (!profile) return;
+  try {
+    if (profile.id !== userId && !(await requireEditorCode())) return;
+    editingProfileId = profile.id;
+    fillMemberForm(profile);
+    $("#memberSubmit").textContent = "Lưu hồ sơ";
+    $("#memberCancel").hidden = false;
+    $("#memberDetails").open = true;
+    $("#memberForm").scrollIntoView({ behavior: "smooth", block: "center" });
+  } catch (error) { reportError(error); }
+};
+
+$("#eventForm").onsubmit = async event => {
+  event.preventDefault();
+  if (!db) return showMessage("Hãy cấu hình Supabase trước khi sửa lịch.", true);
+  const row = { event_date: $("#eventDate").value, title: $("#eventTitle").value.trim() };
+  try {
+    if (editingEventId) checkResult(await db.from("calendar_events").update(row).eq("id", editingEventId));
+    else checkResult(await db.from("calendar_events").insert({ ...row, owner_id: userId }));
+    resetEventForm();
+    await loadData();
+  } catch (error) { reportError(error); }
+};
+$("#eventCancel").onclick = resetEventForm;
+$("#evlist").onclick = async event => {
+  const edit = event.target.closest("[data-edit-event]");
+  const remove = event.target.closest("[data-delete-event]");
+  try {
+    if (edit) {
+      const item = state.events.find(row => row.id === edit.dataset.editEvent);
+      if (!item) return;
+      editingEventId = item.id;
+      $("#eventDate").value = item.event_date;
+      $("#eventTitle").value = item.title;
+      $("#eventSubmit").textContent = "Lưu sự kiện";
+      $("#eventCancel").hidden = false;
+      $("#eventForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (remove && confirm("Xóa sự kiện này?")) {
+      checkResult(await db.from("calendar_events").delete().eq("id", remove.dataset.deleteEvent));
+      await loadData();
+    }
+  } catch (error) { reportError(error); }
+};
+
+$("#rosterForm").onsubmit = async event => {
+  event.preventDefault();
+  if (!db) return showMessage("Hãy cấu hình Supabase trước khi sửa lịch trực.", true);
+  const nextOrder = state.roster.reduce((max, row) => Math.max(max, row.sort_order || 0), 0) + 1;
+  try {
+    checkResult(await db.from("duty_roster").insert({
+      day: $("#rosterDay").value.trim(),
+      students: $("#rosterPeople").value.trim(),
+      sort_order: nextOrder
+    }));
+    event.target.reset();
+    await loadData();
+  } catch (error) { reportError(error); }
+};
+$("#truc").onclick = async event => {
+  const row = event.target.closest("tr[data-roster-id]");
+  if (!row) return;
+  try {
+    if (event.target.closest(".roster-save")) {
+      checkResult(await db.from("duty_roster").update({ students: row.querySelector(".roster-students").value.trim() }).eq("id", row.dataset.rosterId));
+      await loadData();
+    } else if (event.target.closest(".roster-delete") && confirm("Xóa ngày trực này?")) {
+      checkResult(await db.from("duty_roster").delete().eq("id", row.dataset.rosterId));
+      await loadData();
+    }
+  } catch (error) { reportError(error); }
+};
+
+async function uploadBoardFile(file) {
+  const allowed = new Set(["pdf","doc","docx","ppt","pptx","xls","xlsx","txt","csv","jpg","jpeg","png"]);
+  const extension = file.name.split(".").pop().toLowerCase();
+  if (!allowed.has(extension)) throw new Error("Loại tệp chưa được hỗ trợ.");
+  if (file.size > 10 * 1024 * 1024) throw new Error("Tệp vượt quá giới hạn 10 MB.");
+  const safeName = file.name.replace(/[^\w.-]/g, "_");
+  const path = `${userId}/${crypto.randomUUID()}-${safeName}`;
+  checkResult(await db.storage.from("board-files").upload(path, file, { upsert: false }));
+  return path;
+}
+$("#form").onsubmit = async event => {
+  event.preventDefault();
+  if (!db) return showMessage("Hãy cấu hình Supabase trước khi đăng bài.", true);
+  const link = $("#fLink").value.trim();
+  const file = $("#fFile").files[0];
+  if (link && !/^https?:\/\//i.test(link)) return alert("Đường link phải bắt đầu bằng http:// hoặc https://");
+  if (!file && !link && !(editingPost && editingPost.file_path)) return alert("Hãy nhập đường link hoặc chọn một tệp.");
+  let uploadedPath = "";
+  try {
+    if (file) uploadedPath = await uploadBoardFile(file);
+    const filePath = uploadedPath || (editingPost && !link ? editingPost.file_path : null);
+    const post = {
+      author_name: $("#fName").value.trim(),
+      category: $("#fType").value,
+      title: $("#fTitle").value.trim(),
+      note: $("#fNote").value.trim(),
+      file_path: filePath,
+      link: uploadedPath ? publicFileUrl(uploadedPath) : (filePath ? editingPost.link : link || null)
+    };
+    if (editingPost) {
+      checkResult(await db.from("board_posts").update(post).eq("id", editingPost.id));
+      if (editingPost.file_path && editingPost.file_path !== filePath) {
+        checkResult(await db.storage.from("board-files").remove([editingPost.file_path]));
+      }
+    } else {
+      checkResult(await db.from("board_posts").insert({ ...post, owner_id: userId }));
+    }
+    resetPostForm();
+    await loadData();
+  } catch (error) { reportError(error); }
+};
+$("#postCancel").onclick = resetPostForm;
+$("#posts").onclick = async event => {
+  const edit = event.target.closest("[data-edit-post]");
+  const remove = event.target.closest("[data-delete-post]");
+  try {
+    if (edit) {
+      const post = state.posts.find(item => item.id === edit.dataset.editPost);
+      if (!post) return;
+      if (post.owner_id !== userId && !(await requireEditorCode())) return;
+      editingPost = post;
+      $("#fName").value = post.author_name;
+      $("#fType").value = post.category;
+      $("#fTitle").value = post.title;
+      $("#fLink").value = post.file_path ? "" : (post.link || "");
+      $("#fNote").value = post.note || "";
+      $("#postSubmit").textContent = "Lưu bài";
+      $("#postCancel").hidden = false;
+      $("#form").scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (remove) {
+      const post = state.posts.find(item => item.id === remove.dataset.deletePost);
+      if (!post) return;
+      if (post.owner_id !== userId && !(await requireEditorCode())) return;
+      if (!confirm("Xóa bài đăng này?")) return;
+      checkResult(await db.from("board_posts").delete().eq("id", post.id));
+      if (post.file_path) checkResult(await db.storage.from("board-files").remove([post.file_path]));
+      await loadData();
+    }
+  } catch (error) { reportError(error); }
+};
+
+const backgroundAudio = $("#backgroundAudio");
+const musicTrack = $("#musicTrack");
+const musicVolume = $("#musicVolume");
+const musicVolumeValue = $("#musicVolumeValue");
+backgroundAudio.volume = Number(musicVolume.value) / 100;
+musicVolume.addEventListener("input", () => {
+  backgroundAudio.volume = Number(musicVolume.value) / 100;
+  musicVolumeValue.value = `${musicVolume.value}%`;
+});
+let resumeAfterTab = false;
+musicTrack.addEventListener("change", () => {
+  const shouldResume = !backgroundAudio.paused || resumeAfterTab;
+  backgroundAudio.pause();
+  backgroundAudio.src = musicTrack.value;
+  backgroundAudio.load();
+  resumeAfterTab = shouldResume;
+  if (shouldResume && !document.hidden) {
+    playBackgroundMusic();
+  } else {
+    $("#musicToggle").textContent = shouldResume ? "Tiếp tục nhạc" : "Bật nhạc";
+    $("#musicStatus").textContent = `Đã chọn: ${musicTrack.selectedOptions[0].textContent}`;
+  }
+});
+
+async function playBackgroundMusic() {
+  try {
+    await backgroundAudio.play();
+    resumeAfterTab = true;
+    $("#musicToggle").textContent = "Tạm dừng nhạc";
+    $("#musicStatus").textContent = "Nhạc đang phát";
+  } catch (error) {
+    resumeAfterTab = false;
+    $("#musicToggle").textContent = "Bật nhạc";
+    if (error.name === "NotAllowedError") {
+      $("#musicStatus").textContent = "Trình duyệt chặn tự phát — bấm nút để bật nhạc.";
+    } else {
+      console.error(error);
+      $("#musicStatus").textContent = `Không phát được nhạc: ${musicTrack.selectedOptions[0].textContent}.`;
+    }
+  }
+}
+
+$("#musicToggle").onclick = () => {
+  if (backgroundAudio.paused) {
+    resumeAfterTab = true;
+    playBackgroundMusic();
+  } else {
+    resumeAfterTab = false;
+    backgroundAudio.pause();
+    $("#musicToggle").textContent = "Bật nhạc";
+    $("#musicStatus").textContent = "Nhạc đã tạm dừng";
+  }
+};
+backgroundAudio.addEventListener("error", () => {
+  $("#musicStatus").textContent = `Không tải được bài nhạc: ${musicTrack.selectedOptions[0].textContent}.`;
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    if (!backgroundAudio.paused) {
+      resumeAfterTab = true;
+      backgroundAudio.pause();
+      $("#musicToggle").textContent = "Tiếp tục nhạc";
+      $("#musicStatus").textContent = "Nhạc tạm dừng khi tab bị ẩn";
+    }
+  } else if (resumeAfterTab) {
+    playBackgroundMusic();
+  }
+});
+playBackgroundMusic();
+
+const workspacePlayer = $("#workspacePlayer");
+const workspaceVideo = $("#workspaceVideo");
+const workspaceToggle = $("#workspaceToggle");
+const workspaceFullscreen = $("#workspaceFullscreen");
+workspaceToggle.onclick = async () => {
+  if (workspaceVideo.paused) {
+    workspaceVideo.hidden = false;
+    try {
+      await workspaceVideo.play();
+      workspaceToggle.setAttribute("aria-pressed", "true");
+      workspaceToggle.textContent = "Dừng video";
+      $("#workspacePlaceholder").hidden = true;
+      $("#workspaceStatus").textContent = "Video đang phát không tiếng.";
+    } catch (error) {
+      workspaceVideo.hidden = true;
+      console.error(error);
+      $("#workspaceStatus").textContent = "Không phát được video. Hãy kiểm tra workspace-background.mp4.";
+    }
+  } else {
+    workspaceVideo.pause();
+    workspaceVideo.hidden = true;
+    workspaceToggle.setAttribute("aria-pressed", "false");
+    workspaceToggle.textContent = "Phát video";
+    $("#workspacePlaceholder").hidden = false;
+    $("#workspaceStatus").textContent = "Video đã dừng.";
+  }
+};
+workspaceVideo.addEventListener("error", () => {
+  $("#workspaceStatus").textContent = "Không tải được workspace-background.mp4. Hãy để tệp này cùng thư mục với trang web.";
+});
+workspaceFullscreen.onclick = async () => {
+  try {
+    if (document.fullscreenElement === workspacePlayer) await document.exitFullscreen();
+    else await workspacePlayer.requestFullscreen();
+  } catch (error) { reportError(error); }
+};
+document.addEventListener("fullscreenchange", () => {
+  const isFullscreen = document.fullscreenElement === workspacePlayer;
+  workspaceFullscreen.setAttribute("aria-pressed", String(isFullscreen));
+  workspaceFullscreen.textContent = isFullscreen ? "Thoát toàn màn hình" : "Toàn màn hình";
+});
+
+const io = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+}), { threshold: .12 });
+document.querySelectorAll(".rv").forEach((element, index) => {
+  element.style.transitionDelay = (index % 4) * 90 + "ms";
+  io.observe(element);
+});
+const spy = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (entry.isIntersecting) document.querySelectorAll("#nav a").forEach(link => link.classList.toggle("on", link.getAttribute("href") === "#" + entry.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section").forEach(section => spy.observe(section));
+
+async function startOnlineMode() {
+  if (!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY) {
+    showMessage("Chưa kết nối Supabase: hãy điền Project URL và anon key trong CONFIG. Hiện trang chỉ hiển thị hồ sơ mẫu và dữ liệu xem thử.", false);
+    return;
+  }
+  if (!window.supabase) throw new Error("Không tải được thư viện Supabase từ CDN.");
+  db = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+  const sessionResult = await db.auth.getSession();
+  checkResult(sessionResult);
+  if (!sessionResult.data.session) checkResult(await db.auth.signInAnonymously());
+  const currentSession = await db.auth.getSession();
+  checkResult(currentSession);
+  userId = currentSession.data.session.user.id;
+  await loadData();
+  subscribeToChanges();
+  showMessage("Đã kết nối. Thay đổi sẽ đồng bộ trực tiếp giữa các trình duyệt.", false);
+}
+startOnlineMode().catch(reportError);
+</script>
+</body>
+</html>
